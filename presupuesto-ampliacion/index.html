@@ -971,8 +971,10 @@ window.DATOS = {"base": {"titulo": "PPTO-01 · Catálogo de conceptos (9/1/2025)
     y += 18;
     [['Obra', 'Ampliación posterior, Casa Sayavedra'], ['Ubicación', 'Castillo de Nottingham 118, Condado de Sayavedra'], ['Alcance', (SP ? 'Conceptos adicionales y números generadores' : 'Presupuesto adicional') + ' por zona: NPT 0.00, NPT -3.00 y NPT -6.20; aire acondicionado y elevador fuera del total']].forEach(([a, b]) => {
       doc.setFont('helvetica', 'bold'); doc.text(a + ':', MX, y);
-      doc.setFont('helvetica', 'normal'); doc.text(b, MX + 62, y);
-      y += 14;
+      doc.setFont('helvetica', 'normal');
+      const lineas = doc.splitTextToSize(b, W - 2 * MX - 62);
+      doc.text(lineas, MX + 62, y);
+      y += 14 + (lineas.length - 1) * 12;
     });
     const margen = { top: ARRIBA - 14, bottom: ABAJO, left: MX, right: MX };
     const m = v => dinero(v);
